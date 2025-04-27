@@ -1,0 +1,69 @@
+@import '../../styles.scss';
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    .logo-navbar {
+        display: flex;
+        a {
+            cursor: pointer;
+        }
+        img {
+            height: 4.5rem;
+        }
+    }
+    .icons-area {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 1rem;
+        width: 16rem;
+        height: 4rem;
+        a {
+            padding: 0.5rem 0.8rem;
+            cursor: pointer;
+            margin: 0.2rem;
+            &:hover {
+                background-color: #8c52ff33;
+                border-radius: 1.4rem;
+            }
+            i {
+                font-size: 2rem;
+                color: $color;
+            }
+        }
+    }
+    .search-bar {
+        display: flex;
+        align-items: center;
+        width: 70%;
+        padding-right: 2rem;
+        padding-left: 6rem;
+        .input-field {
+            width: 100%;
+            height: 2.5rem; 
+            border: 1px solid #5F5F5F;
+            border-radius: 2rem;
+            padding-left: 14px;
+        }
+    }
+}
+
+
+.category-bar {
+    box-shadow: 0px 2px 5px #0a164626;
+    height: 3rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-family: $font;
+    background-color: $color;
+    font-weight: 500;
+    button {
+        background: transparent;
+        border: none;
+        font-size: 1rem;
+        color: white;
+        cursor: pointer;
+    }
+}

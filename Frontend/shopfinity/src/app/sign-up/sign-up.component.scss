@@ -1,0 +1,92 @@
+/* signup.component.scss */
+
+@import '../../styles.scss';
+
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 5rem 3rem 5rem;
+  align-items: center;
+  justify-content: center;
+  font-family: $font;
+
+  .signup-div {
+    width: 27rem;
+    border: #d4d4d4 solid 1px;
+    box-shadow: 0px 4px 8px #0a164626;
+    border-radius: 19px;
+    margin-left: 2rem;
+
+    .signup-content {
+      display: flex;
+      flex-direction: column;
+      margin: 1.7rem 2.2rem;
+      align-items: center;
+
+      .sign-up {
+        font-size: 2rem;
+        color: $color;
+        margin-bottom: 1.8rem;
+      }
+
+      .input-field {
+        width: 100%;
+        height: 2.5rem;
+        margin-bottom: 1.4rem;
+        border: 1px solid #5F5F5F;
+        border-radius: 0.5rem;
+        padding-left: 14px;
+      }
+
+      .success-msg {
+        text-align: center;
+        color: green;
+        font-size: 18px;
+        margin-bottom: 1rem;
+        font-weight: bold;
+      }
+
+      .error-msg {
+        color: red;
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 1rem;
+        font-weight: bold;
+      }
+
+      .signup-button {
+        width: 8rem;
+        height: 2.7rem;
+        background-color: $color;
+        border: 1px solid $color;
+        border-radius: 2rem;
+        color: #fff;
+        box-shadow: 0px 4px 8px #0a164626;
+        cursor: pointer;
+
+        &:hover {
+          background-color: darken($color, 10%);
+        }
+
+        &:active {
+          background-color: darken($color, 20%);
+        }
+      }
+
+      .login-link {
+        margin-top: 1rem;
+        text-align: center;
+
+        a {
+          color: $color;
+          font-weight: bold;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
