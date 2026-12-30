@@ -1,222 +1,112 @@
-# 520-Project
+# Shopfinity
 
-## E-Commerce site - Shopfinity
+A full-stack e-commerce application developed as a team project for COMPSCI 520 at the University of Massachusetts Amherst. Shopfinity brings customer shopping and seller product-management workflows together in a single web application, with a focus on product discovery and sale notifications.
 
-Frontend - Angular <br />
-Backend - Python/Flask <br />
-Database - MongoDB <br />
-<br />
+## User interface
 
-### To run Frontend - <br />
-1. cd Frontend/shopfinity/src
-2. npm start
+Original interface mockups from the project's final report.
 
-### To run Backend - <br />
-### MVC demonstration  ###
-Mac-<br />
+| Sign in | Product catalog |
+| :---: | :---: |
+| <img src="docs/images/login.jpg" width="420" alt="Shopfinity sign-in interface"> | <img src="docs/images/product-catalog.jpg" width="420" alt="Shopfinity product catalog and categories"> |
+| **Shopping cart** | **Seller dashboard** |
+| <img src="docs/images/cart.jpg" width="420" alt="Shopping cart and order summary"> | <img src="docs/images/seller-dashboard.jpg" width="420" alt="Seller product management dashboard"> |
 
-1.export FLASK_APP=views.py
-2.export FLASK_ENV=development
-flask run 
-<br />
-Windows - <br />
+## Features
 
-1. $env:FLASK_APP = "views.py"
-2. $env:FLASK_ENV = "development"
-3. python -m flask run
-<br />
+**Customers**
+- Account registration and login
+- Product browsing, keyword search, and category filters
+- Product details and image galleries
+- Shopping cart and item-quantity controls
+- Sale notifications when a product in the cart goes on sale
 
-## Application functionality - 
+**Sellers**
+- Seller registration and product dashboard
+- Add products, including descriptions, categories, prices, and images
+- Edit existing product information
+- Manage discounts and sale status
 
-### User - 
+## System architecture
 
-1. Sign up from the login screen as Customer, enter personal details, username and password.
-2. Go to login page, use the same username and password to login
-3. Product List page - All the products available will be shown.
-4. Click on Add to cart button - Product will be added to cart.
-5. User can click on a product, this will go to product view page.
-Product view page - <br />
-•	User can click all the images shown to see a larger image.
-•	Click add to cart button - Product will be added to cart.
-6. Click on cart icon from the navigation bar.
-Cart page - <br/>
-•	Products added to cart will be shown
-•	Product quantity can be increased or remove from cart
-Product List Page - <br/>
-6. Type keyword in search bar and enter.
-7. Only products containing the keyword will be returned.
-8. Click on any of the Product category in the navigation bar.
-9. Products related to the particular category will be shown.
-10. If seller puts the cart products on sale - Notification will be shown that product went on sale.
+![Shopfinity client, Angular frontend, Flask backend and MongoDB architecture](docs/images/architecture.png)
 
-### Seller - 
+The frontend communicates with a Flask REST API. The backend follows a modular Model–View–Controller structure, separating HTTP routes, business logic, and MongoDB data access.
 
-1. Sign up from the login screen as Customer, enter personal details, username and password.
-2. Go to login page, use the same username and password to login.
-3. Seller dashboard page will open which lists all the products created by seller.
-4. Click on Add to product button.
-Add product page - <br/>
-•	Fill all the form fields, select images and click "Add product" button to add product.
-5. In dashboard page, product can be edited or deleted.
-6. Click edit product - Edit product page will open - 
-7. Here the seller can change images, put the product on sale or remove sale from product.
-8. Click "Edit product button" the product will be edited and changes will be reflected in both seller and user pages.
+## Tech stack
 
+| Layer | Technologies |
+| --- | --- |
+| Frontend | Angular 16, TypeScript, HTML, CSS |
+| Backend | Python, Flask, Flask-CORS |
+| Database | MongoDB, PyMongo |
+| Testing | Python unittest, Angular testing tools |
 
+## API overview
 
-## API documentation - 
+The active Flask routes are defined in `Backend/views.py`.
 
-#### Login Endpoint<br />
-Description
-This API endpoint allows users to authenticate and login to the system using their username and password.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/login` | Account authentication |
+| POST | `/signup` | Register a customer or seller |
+| GET | `/product/all-products` | List products |
+| POST | `/category` | Filter products by category |
+| POST | `/search` | Search products by keyword |
+| POST | `/cart` | Add a product to the cart |
+| GET | `/orders` | Retrieve order/cart details |
+| POST | `/seller/add-product` | Create a product listing |
+| POST | `/editproduct` | Update a product |
+| GET | `/sale-notification` | Retrieve sale notifications |
 
-Endpoint - /login
+## Local setup
 
-Method - POST
+Prerequisites: Python 3, Node.js and npm compatible with Angular 16, and a MongoDB instance.
 
-Notes - 
-This endpoint uses HTTP POST method, the response contains a res field indicating the success or failure of the login attempt.
-Successful login is indicated by "res": "True", while unsuccessful login is indicated by "res": "False".
+```bash
+git clone https://github.com/vybhavinaga/Shopfinity.git
+cd Shopfinity
+```
 
+### Backend
 
-#### Signup Endpoint
+```bash
+cd Backend
+python -m pip install -r requirements.txt cryptography
+python -m flask --app views run
+```
 
-Description
-The User Signup API endpoint enables users to register a new account by providing essential information such as user type, email, username, first name, last name, address, phone number, and password. The provided details are then encrypted (optional) and stored in a MongoDB collection.
+Before running the backend, configure a MongoDB instance you own or are authorized to use. The archived project does not provide an environment-based connection configuration, so the database setup must be adapted locally. Do not commit database credentials.
 
-Endpoint - /signup
+### Frontend
 
-Method - POST
+In a separate terminal, from the repository root:
 
-Notes - 
-•	The API response includes a success message along with the user ID if the signup is successful.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	Optionally, the encrypt function can be used to encrypt sensitive information like usernames and passwords before storage.<br />
-•	The document is inserted into the MongoDB collection named collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
+```bash
+cd Frontend/shopfinity
+npm ci
+npm start
+```
 
+Open `http://localhost:4200`. The frontend is configured to reach the Flask API at `http://127.0.0.1:5000`.
 
-#### Add-Product Endpoint
+## Repository layout
 
-Description
-The Add Product API endpoint allows sellers to add a new product to the database by providing necessary product information. The provided details are then stored in a MongoDB collection designated for products.
+```text
+Shopfinity/
+├── Backend/
+│   ├── views.py           # Flask routes
+│   ├── controller.py      # Business logic
+│   ├── Models.py          # MongoDB data access
+│   ├── test_app.py        # API tests
+│   ├── app.py             # Archived earlier implementation
+│   └── requirements.txt
+├── Frontend/shopfinity/   # Angular application
+└── docs/images/           # Original project visuals
+```
 
-Endpoint - /seller/add-product
+## Testing and limitations
 
-Method - POST
+The project includes backend test cases for signup, login, product creation, and catalog retrieval. The original report also documents browser performance analysis and identifies session persistence as future work.
 
-Notes
-•	The API response includes a success message along with the product ID if the product addition is successful.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The document is inserted into the MongoDB collection named product_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-
-#### Get All-Products Endpoint
-
-Description
-The Get All Products API endpoint retrieves information about all products stored in the database. Sellers or other users can use this endpoint to view a list of available products.
-
-Endpoint - /product/all-products
-
-Method - GET
-
-Notes
-•	The API response includes a list of product objects with details such as product ID, name, description, price, quantity, and seller.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The document IDs are converted to strings for better compatibility with JSON serialization.<br />
-•	The products are fetched from the MongoDB collection named product_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-
-#### Cart Endpoint
-
-Description
-The Add Product to Cart API endpoint allows users to add selected products to their shopping cart. Users can specify the product ID and quantity they wish to add to the cart, and this information is then stored in a MongoDB collection dedicated to shopping carts.
-
-Endpoint - /cart
-
-Method - POST
-
-Notes
-•	The API response includes a success message along with the cart item ID if the product addition to the cart is successful.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The document is inserted into the MongoDB collection named cart_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-
-#### Category Endpoint
-
-Description
-The Get All Products by Category API endpoint retrieves information about all products grouped by category from the database. Users can use this endpoint to view a list of available products organized by their respective categories.
-
-Endpoint - /category
-
-Method - POST
-
-Notes
-•	The API response includes a list of product objects with details such as product ID, name, description, price, quantity, seller, and category.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The document IDs are converted to strings for better compatibility with JSON serialization.<br />
-•	The products are fetched from the MongoDB collection named product_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-#### Search Endpoint
-
-Description
-This will return all the products from the Database based on the keyword provided by the user.
-
-Endpoint - /search
-
-Method - POST
-
-Notes
-•	The API response includes a list of product objects with details such as product ID, name, description, price, quantity, seller, and category.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The document IDs are converted to strings for better compatibility with JSON serialization.<br />
-•	The products are fetched from the MongoDB collection named product_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-
-#### Orders Endpoint
-
-Description
-The Get Order Details API endpoint retrieves information about user orders and includes details about the products in the orders. Users can use this endpoint to view a list of their orders along with associated product details.
-
-Endpoint - /orders
-
-Method - GET
-
-Notes - 
-•	The API response includes a list of order objects with details such as order ID, product ID, quantity, product image data, brand, product description, price, and discount.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The documents are retrieved from the MongoDB collections named cart_collection and product_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-#### Show notification Endpoint
-
-Description
-This endpoint will alert the user if there are product in cart which went on sale.
-
-Endpoint - /sale-notification
-
-Method - GET
-
-Notes - 
-•	The API response includes a list of order objects with details such as order ID, product ID, quantity, product image data, brand, product description, price, and discount of the product which went on sale.<br />
-•	In case of an error, an appropriate error message is returned.<br />
-•	The documents are retrieved from the MongoDB collections named cart_collection and product_collection.<br />
-•	Ensure to handle errors in the application based on the received response.<br />
-
-
-
-
-
-
-
-
-
-
-
-
-
+Shopfinity is an academic prototype. Production deployment would require strengthened password storage, authorization, session handling, database configuration, and further security and integration testing. The documented backend does not include payment processing.
