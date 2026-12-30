@@ -4,7 +4,7 @@ A full-stack e-commerce application developed as a team project for COMPSCI 520 
 
 ## User interface
 
-Original interface mockups from the project's final report.
+Original application screenshots from the project's final report.
 
 | Sign in | Product catalog |
 | :---: | :---: |
